@@ -84,7 +84,13 @@ h1 .hl{text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text
 .trust{display:flex;flex-wrap:wrap;gap:10px 20px;margin:26px 0 0;padding:0;list-style:none;font-weight:700;font-size:14px}
 .trust li{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.95)}
 .trust .ic{width:20px;height:20px;padding:3px;border-radius:50%;background:rgba(255,255,255,.24)}
-.beta-notice{margin-top:20px;padding:12px 16px;border-radius:13px;background:#111827;color:#fff;font-size:14px;max-width:34em}
+.beta-dialog{width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:22px;border:1px solid var(--ln);border-radius:18px;background:var(--sf);color:var(--tx);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.beta-dialog::backdrop{background:rgba(9,14,28,.52)}
+.beta-dialog h2{font-size:20px;line-height:1.25}
+.beta-dialog p{margin:10px 0 16px;color:var(--mut);font-size:14px;line-height:1.55}
+.beta-dialog form{display:flex;justify-content:flex-end}
+.beta-dialog .btn{height:42px}
+.beta-fallback{margin-top:16px;font-size:14px;max-width:34em}
 .stage{position:relative;display:flex;flex-direction:column;align-items:center}
 .hero-phone{--s:1;position:relative}
 .hero-phone::before{content:"";position:absolute;inset:6% -12% 2%;background:rgba(255,255,255,.22);filter:blur(60px);border-radius:50%}
@@ -391,7 +397,7 @@ footer nav a{color:var(--mut)}
       <span class="eyebrow"><i></i> See if a railway gate is open or closed</span>
       <h1>Know before you reach the <span class="hl">gate.</span></h1>
       <p class="lede">RailwayCross predicts whether the gate is open, about to close, or closed and estimates when the next train will arrive.</p>
-      <p class="beta-notice"><strong>RailwayCross is in beta.</strong> Train data and gate predictions may be inaccurate. Always look and listen, and follow crossing gates, lights, and alarms.</p>
+      <noscript><p class="beta-fallback"><strong>RailwayCross is in beta.</strong> Train data and gate predictions may be inaccurate. Always look and listen, and follow crossing gates, lights, and alarms.</p></noscript>
       <div class="cta" id="get">
         <a class="btn btn-white" href="https://app.railwaycross.com/" data-icon="globe">Open the app</a>
         <a class="btn btn-install" href="#install" data-icon="download">Install on your phone</a>
@@ -668,6 +674,27 @@ footer nav a{color:var(--mut)}
   </div>
 </div>
 </main>
+
+<dialog class="beta-dialog" id="beta-notice" aria-labelledby="beta-title" aria-describedby="beta-message">
+  <h2 id="beta-title">RailwayCross is in beta</h2>
+  <p id="beta-message">Train data and gate predictions may be inaccurate. Always look and listen, and follow crossing gates, lights, and alarms.</p>
+  <form method="dialog">
+    <button class="btn btn-brand" type="submit" autofocus>Close</button>
+  </form>
+</dialog>
+<script>
+(function () {
+  var notice = document.getElementById('beta-notice');
+  var key = 'railwaycross-beta-dismissed';
+  try {
+    if (sessionStorage.getItem(key)) return;
+  } catch (_) {}
+  notice.addEventListener('close', function () {
+    try { sessionStorage.setItem(key, '1'); } catch (_) {}
+  });
+  notice.showModal();
+})();
+</script>
 
 <footer>
   <div class="wrap foot">
