@@ -84,12 +84,35 @@ h1 .hl{text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text
 .trust{display:flex;flex-wrap:wrap;gap:10px 20px;margin:26px 0 0;padding:0;list-style:none;font-weight:700;font-size:14px}
 .trust li{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.95)}
 .trust .ic{width:20px;height:20px;padding:3px;border-radius:50%;background:rgba(255,255,255,.24)}
-.beta-dialog{width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:22px;border:1px solid var(--ln);border-radius:18px;background:var(--sf);color:var(--tx);box-shadow:0 24px 60px rgba(0,0,0,.28)}
-.beta-dialog::backdrop{background:rgba(9,14,28,.52)}
-.beta-dialog h2{font-size:20px;line-height:1.25}
-.beta-dialog p{margin:10px 0 16px;color:var(--mut);font-size:14px;line-height:1.55}
-.beta-dialog form{display:flex;justify-content:flex-end}
-.beta-dialog .btn{height:42px}
+.beta-dialog{width:min(392px,calc(100% - 28px));max-height:calc(100% - 28px);margin:auto;padding:0;border:0;border-radius:26px;background:var(--sf);color:var(--tx);overflow:auto;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 40px 90px -24px rgba(2,8,23,.6),0 0 0 1px var(--ln)}
+.beta-dialog[open]{animation:betaPop .4s var(--ease)}
+.beta-dialog::backdrop{background:rgba(9,14,28,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@keyframes betaPop{from{opacity:0;transform:translateY(22px) scale(.94)}}
+@media (prefers-reduced-motion:reduce){.beta-dialog[open]{animation:none}}
+.beta-hero{position:relative;height:104px;display:grid;place-items:center;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.075) 0 13px,transparent 13px 27px),var(--brand)}
+.beta-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.28)}
+.beta-signal{display:grid;gap:7px;padding:12px 11px;border-radius:15px;background:rgba(8,12,26,.82);
+  box-shadow:0 16px 34px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.22)}
+.beta-signal i{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.14)}
+.beta-signal i:nth-child(2){animation:betaLamp 1.5s ease-in-out infinite}
+@keyframes betaLamp{0%,100%{background:rgba(255,176,32,.22);box-shadow:none}45%,65%{background:#FFB020;box-shadow:0 0 14px 3px rgba(255,176,32,.7)}}
+@media (prefers-reduced-motion:reduce){.beta-signal i:nth-child(2){animation:none;background:#FFB020;box-shadow:0 0 14px 3px rgba(255,176,32,.6)}}
+.beta-dialog .beta-x{position:absolute;top:50%;right:16px;z-index:2;width:34px;height:34px;margin-top:-17px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(8,12,26,.35);color:#fff;font-size:19px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .15s}
+.beta-dialog .beta-x:hover{background:rgba(8,12,26,.6)}
+.beta-dialog .beta-x:active{transform:scale(.93)}
+.beta-dialog .beta-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.beta-body{position:relative;padding:30px 24px 26px}
+.beta-tag{position:absolute;left:24px;top:0;transform:translateY(-50%);display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--warntx);background:var(--warnbg);padding:5px 12px;border-radius:99px;box-shadow:0 0 0 4px var(--sf)}
+.beta-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.beta-tag::before{animation:none}}
+.beta-dialog h2{font-size:23px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:16px 0 9px}
+.beta-dialog p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.6}
+.beta-dialog form{margin:0}
+.beta-foot{display:flex}
+.beta-dialog .beta-foot{margin-top:22px}
+.beta-foot .btn{flex:1;height:46px;justify-content:center;border-radius:14px}
+.beta-foot .btn:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px;box-shadow:0 10px 24px -8px rgba(59,107,255,.65),0 0 0 5px rgba(59,107,255,.35)}
 .beta-fallback{margin-top:16px;font-size:14px;max-width:34em}
 .stage{position:relative;display:flex;flex-direction:column;align-items:center}
 .hero-phone{--s:1;position:relative}
@@ -676,11 +699,18 @@ footer nav a{color:var(--mut)}
 </main>
 
 <dialog class="beta-dialog" id="beta-notice" aria-labelledby="beta-title" aria-describedby="beta-message">
-  <h2 id="beta-title">RailwayCross is in beta</h2>
-  <p id="beta-message">Train data and gate predictions may be inaccurate. Always look and listen, and follow crossing gates, lights, and alarms.</p>
-  <form method="dialog">
-    <button class="btn btn-brand" type="submit" autofocus>Close</button>
-  </form>
+  <div class="beta-hero" aria-hidden="true">
+    <div class="beta-signal"><i></i><i></i><i></i></div>
+    <button class="beta-x" type="submit" form="beta-form" aria-label="Close">&times;</button>
+  </div>
+  <div class="beta-body">
+    <span class="beta-tag">Beta</span>
+    <h2 id="beta-title">RailwayCross is in beta</h2>
+    <p id="beta-message">Train data and gate predictions may be inaccurate. Always look and listen, and follow crossing gates, lights, and alarms.</p>
+    <form id="beta-form" method="dialog" class="beta-foot">
+      <button class="btn btn-brand" type="submit" autofocus>Got it</button>
+    </form>
+  </div>
 </dialog>
 <script>
 (function () {
@@ -691,6 +721,9 @@ footer nav a{color:var(--mut)}
   } catch (_) {}
   notice.addEventListener('close', function () {
     try { sessionStorage.setItem(key, '1'); } catch (_) {}
+  });
+  notice.addEventListener('click', function (e) {
+    if (e.target === notice) notice.close();
   });
   notice.showModal();
 })();
