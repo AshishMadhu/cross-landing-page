@@ -1,0 +1,3 @@
+# Local export used to generate SEO pages — never commit raw database exports.
+data/
+.env
