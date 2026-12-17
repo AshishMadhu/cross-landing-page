@@ -32,32 +32,42 @@
 .app [data-s="closed"],.app [data-state="closed"] .follow{--vivid:#F04438;--pbg:var(--badbg);--ptx:var(--badtx);--ga:#D8352A;--gb:#8F1A12}
 
 /* ---- hero (VerdictHeroShell) ---- */
-.app .vhero{position:relative;height:560px;border-radius:0 0 40px 40px;overflow:hidden;color:#fff;
+.app .vhero{position:relative;display:flex;flex-direction:column;min-height:560px;border-radius:0 0 40px 40px;overflow:hidden;color:#fff;
   background:linear-gradient(168deg,var(--g0) 0%,var(--g1) 55%,var(--g2) 100%);
   --g0:var(--vg1);--g1:var(--vg2);--g2:var(--vg3);
   box-shadow:0 14px 28px -10px color-mix(in srgb,var(--vg3) 35%,transparent)}
 .app [data-state]{transition:--vg1 .5s cubic-bezier(.23,1,.32,1),--vg2 .5s cubic-bezier(.23,1,.32,1),--vg3 .5s cubic-bezier(.23,1,.32,1)}
-.app .vhero-scene{position:absolute;left:0;right:0;bottom:0}
+.app .vhero-scene{margin-top:auto;padding-top:16px}
 .app .vhero-scene [data-scene]{-webkit-mask-image:none;mask-image:none;overflow:visible}
-.app .vhero-in{position:absolute;inset:0;padding:54px 22px 0}
+.app .vhero-in{padding:42px 22px 0}
+.app .vhero-in>.row{gap:8px}
 .app .chip{background:rgba(0,0,0,.28);border-radius:999px;display:flex;align-items:center;min-width:0;color:#fff;font-size:13px;font-weight:700}
 .app .chip.place{padding:10px 15px 10px 12px;flex:0 1 auto}
 .app .chip.place .mi{font-size:16px;margin-right:8px}
-.app .chip.clock{padding:10px 14px;margin-left:8px;flex:none}
+.app .chip.clock{padding:10px 14px;flex:none}
+.app .chip.refresh{width:44px;height:44px;margin-left:auto;flex:none;justify-content:center}
+.app .chip.refresh .mi{font-size:20px}
 .app .pdot{width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex:none}
 .app .pdot i{display:block;border-radius:50%;background:#fff;width:7px;height:7px}
 .app .pdot.big i{width:9px;height:9px}
-.app .pdot.on i{box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:halo 1.6s cubic-bezier(0,0,.58,1) infinite}
+.app .pdot.on i,[data-state="closing"] .app .st .pdot i,[data-state="closed"] .app .st .pdot i{box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:halo 1.6s cubic-bezier(0,0,.58,1) infinite}
 @keyframes halo{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
-.app .st{display:flex;align-items:center;margin-top:44px}
+.app .st{display:flex;align-items:center;margin-top:28px}
 .app .st .pdot{width:22px;height:22px}
 .app .st span.t{margin-left:6px;font-size:13px;font-weight:800;letter-spacing:2.1px}
 .app .num{display:flex;align-items:baseline;margin-top:2px;position:relative;top:-14.5px;height:121px}
 .app .num b{font-size:132px;font-weight:800;line-height:.92;letter-spacing:-4.75px;font-variant-numeric:tabular-nums;color:#fff}
 .app .num i{font-style:normal;font-size:31.7px;font-weight:700;margin-left:8px;white-space:nowrap}
 .app .num.word b{font-size:66px;letter-spacing:-2.4px}
-.app .cap{font-size:19px;font-weight:700;margin-top:8px}
-.app .sub{font-size:14px;font-weight:500;color:rgba(255,255,255,.94);margin-top:6px;min-height:40px;line-height:1.43}
+.app .arrival-label{font-size:15px;font-weight:600;margin-top:6px;padding-bottom:8px}
+.app .reopening-label{display:none;font-size:19px;font-weight:700;margin-top:8px}
+[data-state="closed"] .app .arrival-label,[data-state="closed"] .app .gate-note{display:none}
+[data-state="closed"] .app .reopening-label{display:block}
+.app .next-train{display:flex;align-items:flex-start;gap:8px;margin-top:8px}
+.app .train-icon{font-size:24px;line-height:1;flex:none}
+.app .train-details{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+.app .train-name{font-size:19px;font-weight:700;min-width:0}
+.app .gate-note{font-size:13px;font-weight:600;margin-top:6px}
 .app .acts{display:flex;align-items:center;margin-top:22px}
 .app .nav-btn{flex:1;height:52px;background:#fff;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:9px;color:#0F172A;font-size:15px;font-weight:800}
 .app .nav-btn .mi{font-size:20px}
@@ -100,6 +110,8 @@
 .app .pill span{margin-left:3px}
 .app .dpill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
 .app .dpill.ok{background:var(--okbg);color:var(--oktx)}.app .dpill.warn{background:var(--warnbg);color:var(--warntx)}.app .dpill.bad{background:var(--badbg);color:var(--badtx)}
+.preview-delay{display:inline-block;max-width:100%;font-size:11.5px;font-weight:700}
+.preview-delay[data-delayed="true"]{padding:4px 10px;border-radius:999px;background:#FDE4E1;color:#B42318;font-size:13px}
 
 /* ---- bottom nav (BottomNav): Home, Explore, Timetable, Settings ---- */
 .app .bnav{position:absolute;left:0;right:0;bottom:0;padding:6px 16px 12px}

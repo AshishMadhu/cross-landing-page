@@ -3,13 +3,13 @@
    colours and motion. Sample data only. Loaded after common.js. */
 (function () {
   var RC = window.RC;
-  var CLOCK = '10:42';
+  var CLOCK = '10:42 AM';
 
-  /* the three states the demo cycles through; same words as the app */
+  /* The Home demo shows an arrival or reopening countdown and a separate train delay. */
   RC.states = {
-    open:    { pill: 'OPEN',         big: '18',  unit: 'min', cap: 'until train 12625 crosses', sub: 'Kerala Express · on time',                          tpill: 'Open',         tmin: '18 min', label: 'Open',    say: 'Safe to cross' },
-    closing: { pill: 'CLOSING SOON', big: '3',   unit: 'min', cap: 'until train 12625 crosses', sub: 'Kerala Express · +4 min · expect a ~4 min wait', tpill: 'Closing soon', tmin: '3 min',  label: 'Closing', say: 'Get ready to stop' },
-    closed:  { pill: 'CLOSED',       big: '4',   unit: 'min', cap: 'until the gates reopen',    sub: 'Kerala Express · +4 min',                           tpill: 'Closed',       tmin: '4 min',  label: 'Closed',  say: 'Wait for the gate' }
+    open:    { pill: 'OPEN',         big: '28', unit: 'min', train: 'Kerala Express',     delay: 'usually +18 min delay', tpill: 'Open',         tmin: '28 min',     label: 'Open',    say: 'Gate estimated open' },
+    closing: { pill: 'CLOSING SOON', big: '3',  unit: 'min', train: 'Kerala Express',     delay: '+4 min delay',         tpill: 'Closing soon', tmin: '3 min',      label: 'Closing', say: 'Gate may close soon' },
+    closed:  { pill: 'CLOSED',       big: '6',  unit: 'min', train: 'Parasuram Express',  delay: '+56 min delay',        tpill: 'Closed',       tmin: '6 min wait', label: 'Closed',  say: 'Wait for the gate' }
   };
 
   function mi(name, o) { return '<span class="mi' + (o ? ' o' : '') + '">' + name + '</span>'; }
@@ -43,25 +43,30 @@
   }
   function tcard(name, km, train, s, label, min, sel, follow) {
     return '<div class="tcard' + (sel ? ' sel' : '') + (follow ? ' follow' : '') + '" data-s="' + (follow ? '' : s) + '"><div class="row"><i class="sdot"></i><span class="n nw grow">' + name + '</span></div>' +
-      '<div class="d nw">' + km + ' km · ' + train + '</div><div class="bt">' + pill(label, s, s !== 'open', follow ? 'tpill' : '') + '<span style="flex:1"></span><b' + (follow ? ' data-bind="tmin"' : '') + '>' + min + '</b></div></div>';
+      '<div class="d nw">' + km + ' km · <span' + (follow ? ' data-bind="train"' : '') + '>' + train + '</span></div><div class="bt">' + pill(label, s, s !== 'open', follow ? 'tpill' : '') + '<span style="flex:1"></span><b' + (follow ? ' data-bind="tmin"' : '') + '>' + min + '</b></div></div>';
   }
 
   /* ---- Home ---- */
   function home() {
     var S = RC.states.open;
     return '<div class="app">' +
-      '<div class="page home"><div class="vhero"><div class="vhero-scene"><div data-scene></div></div><div class="vhero-in">' +
+      '<div class="page home"><div class="vhero"><div class="vhero-in">' +
         '<div class="row rv"' + d(120) + '><div class="chip place">' + mi('location_on', 1) + '<span class="nw">Gate 14 · Aroor · 1.2 km</span></div>' +
-          '<div class="chip clock"><span class="pdot on"><i></i></span><span style="margin-left:4px">' + CLOCK + '</span></div></div>' +
-        '<div class="st rv"' + d(210) + '><span class="pdot big on"><i></i></span><span class="t" data-bind="pill">' + S.pill + '</span></div>' +
+          '<div class="chip clock"><span class="pdot on"><i></i></span><span style="margin-left:4px">' + CLOCK + '</span></div>' +
+          '<span class="chip refresh" aria-hidden="true">' + mi('refresh') + '</span></div>' +
+        '<div class="st rv"' + d(210) + '><span class="pdot big"><i></i></span><span class="t" data-bind="pill">' + S.pill + '</span></div>' +
+        '<div class="arrival-label rv"' + d(390) + '>Train expected in</div>' +
         '<div class="num rv"' + d(390) + '><b data-bind="big">' + S.big + '</b><i data-bind="unit">' + S.unit + '</i></div>' +
-        '<div class="cap rv" data-bind="cap"' + d(450) + '>' + S.cap + '</div>' +
-        '<div class="sub rv" data-bind="sub"' + d(480) + '>' + S.sub + '</div>' +
+        '<div class="reopening-label rv"' + d(450) + '>until estimated reopening</div>' +
+        '<div class="next-train rv"' + d(480) + '><span class="train-icon" aria-hidden="true">' + mi('train', 1) + '</span>' +
+          '<div class="train-details"><span class="train-name nw" data-bind="train">' + S.train + '</span>' +
+          '<span class="preview-delay" data-delayed="true" data-bind="delay">' + S.delay + '</span></div></div>' +
+        '<div class="gate-note rv"' + d(480) + '>Gate may close 15 min before arrival. Timing varies.</div>' +
         '<div class="acts rv"' + d(510) + '><div class="nav-btn">' + mi('navigation', 1) + 'Navigate here</div><div class="fav">' + mi('star_border') + '</div></div>' +
-        '</div><div class="sheen"></div></div>' +
-        '<div class="tray"><div class="tray-h fsi"><span class="t">Nearby · tap to switch</span><i class="on"></i><i></i><i></i><i></i><i></i></div>' +
+        '</div><div class="vhero-scene"><div data-scene></div></div><div class="sheen"></div></div>' +
+        '<div class="tray"><div class="tray-h fsi"><span class="t">Nearby · tap to switch</span><i class="on"></i><i></i><i></i><i></i></div>' +
         '<div class="tray-row fsi" style="--d:60ms">' +
-          tcard('Gate 14 · Aroor', '1.2', 'Kerala Express', 'open', S.tpill, S.tmin, true, true) +
+          tcard('Gate 14 · Aroor', '1.2', S.train, 'open', S.tpill, S.tmin, true, true) +
           tcard('Gate 9 · Mavelikara', '4.8', 'Parasuram Express', 'open', 'Open', '22 min', false) +
           tcard('Gate 21 · Thiruvalla', '9.3', 'Venad Express', 'closing', 'Closing soon', '6 min', false) +
         '</div></div></div>' + bnav(0) + '</div>';
