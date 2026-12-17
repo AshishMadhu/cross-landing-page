@@ -5,6 +5,7 @@ Static landing page for RailwayCross (no build step). The app itself lives at ht
 - `index.html` – the landing page
 - `assets/` – shared CSS/JS, fonts, logo
 - `crossings/` – SEO pages, one per crossing (generated, see below)
+- `blog/` – hand-authored guides with an index at `blog/index.html`
 - `scripts/generate-seo-pages.mjs` – generates the crossing pages + `sitemap.xml`
 
 Preview: `python -m http.server 8080` in this folder, then open http://localhost:8080.
@@ -19,7 +20,7 @@ node scripts/generate-seo-pages.mjs
 ```
 
 This writes `crossings/index.html`, `crossings/<slug>/index.html` for every
-row, and a fresh `sitemap.xml`. Example export (psql prompts for the
+row, and a fresh `sitemap.xml` that includes existing blog pages. Example export (psql prompts for the
 password in your terminal):
 
 ```

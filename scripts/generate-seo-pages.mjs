@@ -5,7 +5,7 @@
  * location columns) and generates static, SEO-friendly pages:
  *   crossings/index.html          hub listing every crossing
  *   crossings/<slug>/index.html   one page per crossing
- *   sitemap.xml                   regenerated (homepage + hub + crossings)
+ *   sitemap.xml                   regenerated (homepage + crossings + existing blog pages)
  *
  * Usage:
  *   node scripts/generate-seo-pages.mjs [csvPath] [outRoot]
@@ -19,7 +19,7 @@
  *   Any column that looks like a location/coordinate column aborts the run,
  *   so lat/lng values can never leak into the generated pages.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -352,6 +352,18 @@ ${dockScript()}
 `;
 }
 
+function blogUrls() {
+  const blogDir = join(outRoot, 'blog');
+  if (!existsSync(join(blogDir, 'index.html'))) return [];
+
+  const posts = readdirSync(blogDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.name))
+    .filter((entry) => existsSync(join(blogDir, entry.name, 'index.html')))
+    .map((entry) => entry.name)
+    .sort();
+  return [SITE + '/blog/', ...posts.map((slug) => SITE + '/blog/' + slug + '/')];
+}
+
 /* ---------- main ---------- */
 function main() {
   if (!existsSync(csvPath)) {
@@ -398,7 +410,12 @@ function main() {
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'index.html'), crossingPage(c, crossings));
   }
-  const urls = [SITE + '/', SITE + '/crossings/', ...crossings.map((c) => SITE + '/crossings/' + c.slug + '/')];
+  const urls = [
+    SITE + '/',
+    SITE + '/crossings/',
+    ...blogUrls(),
+    ...crossings.map((c) => SITE + '/crossings/' + c.slug + '/'),
+  ];
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map((u) => '  <url><loc>' + esc(u) + '</loc></url>').join('\n') + '\n</urlset>\n';
   writeFileSync(join(outRoot, 'sitemap.xml'), sitemap);

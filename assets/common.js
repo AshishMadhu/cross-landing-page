@@ -222,6 +222,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    // A file preview needs the filename for links to a local directory index.
+    if (location.protocol === 'file:') {
+      document.querySelectorAll('a[href^="./"][href$="/"], a[href^="../"][href$="/"]').forEach(function (link) {
+        link.setAttribute('href', link.getAttribute('href') + 'index.html');
+      });
+    }
     document.querySelectorAll('[data-icon]').forEach(function (n) { n.insertAdjacentHTML('afterbegin', RC.icon(n.getAttribute('data-icon'), +n.getAttribute('data-size') || 20)); });
     document.querySelectorAll('[data-logo]').forEach(function (n) { n.innerHTML = RC.logo(+n.getAttribute('data-logo') || 32); });
     document.querySelectorAll('[data-phone]').forEach(function (n) { RC.mountPhone(n); });
